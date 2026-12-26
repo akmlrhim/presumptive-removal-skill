@@ -44,7 +44,19 @@ npx skills add ../presumptive-removal-skill -a opencode -p --copy -y
 
 Run `npx skills list -a opencode` in the target project to check the installation. Add `-g` to check globally installed skills.
 
-For other agents, run `npx skills add ../presumptive-removal-skill` from the target project and select your agent when prompted. You can also copy either folder from [`skills/`](skills/) into your agent's skills directory.
+## Install in other agents
+
+Both skills also work in Claude Code, Codex, Cursor, GitHub Copilot, and Antigravity. The [other agents guide](docs/agents.md) lists each agent's skills directory, invocation syntax, and manual installation steps.
+
+From the target project's root, install both skills for one agent. Replace `claude-code` with the agent ID from the guide:
+
+```sh
+npx skills add ../presumptive-removal-skill -a claude-code -p --copy -y
+```
+
+Use `-g` instead of `-p` to install for all projects. Repeat `-a` with each agent ID to install for several agents in one command.
+
+For an agent not covered in the guide, run `npx skills add ../presumptive-removal-skill` from the target project and select your agent when prompted. You can also copy either folder from [`skills/`](skills/) into your agent's skills directory.
 
 ## Try a simulated case
 
@@ -57,6 +69,7 @@ For a real case, include links to the revisions, page history, and relevant publ
 ## Further reading
 
 - [Worked examples](docs/examples.md) show how to assess multiple revisions and check claims before restoring content.
+- [Other agents](docs/agents.md) shows how to install and invoke the skills in Claude Code, Codex, Cursor, GitHub Copilot, and Antigravity.
 - See [Sources and scope](docs/sources.md) for the guideline and policy revisions behind each check.
 - See [Contributing and testing](CONTRIBUTING.md) for instructions on validating the skills, rebuilding ZIP files, and evaluating responses.
 

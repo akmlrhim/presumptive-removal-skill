@@ -6,6 +6,10 @@
 2. Update `skills/<skill-name>/SKILL.md`. Keep case-specific guidance in the same skill's `references/` directory so each skill works on its own.
 3. Update the affected [worked examples](docs/examples.md) and test cases. Use simulated cases without real editor identities. Distinguish Wikipedia's requirements from the additional limits these skills place on agents.
 
+## When installation details change
+
+Compare the [other agents guide](docs/agents.md) with the linked agent documentation and the [Skills CLI supported agents table](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). Update the agent IDs, directories, and invocation syntax when they change. Test the affected install command in a temporary project before updating the guide.
+
 ## Check the format and installation
 
 Run these commands from the repository root. The first lists both skills with the [Skills CLI](https://github.com/vercel-labs/skills). The other two require the [skills-ref validator](https://github.com/agentskills/agentskills/tree/main/skills-ref).
@@ -22,7 +26,7 @@ Check that each skill's name matches its directory name and that relative links 
 
 After changing anything in `skills/`, run `python scripts/build_zips.py` from the repository root using Python 3. The [packaging script](scripts/build_zips.py) rebuilds all three archives in `dist/` and compares each file with its source. Update the script's file list when adding or renaming files.
 
-Follow the [installation instructions](README.md) to test each ZIP in a separate empty project. Run `npx skills list -a opencode` from each project root. The combined ZIP should yield both skill names. Each individual ZIP should yield only its own skill. Open the `references/` links in each extracted `SKILL.md` to confirm they work.
+Follow the installation instructions in [README.md](README.md) and the [other agents guide](docs/agents.md) to test the combined and individual ZIPs in separate empty projects. Run `npx skills list -a <agent-id>` from each project root. For OpenCode, use `-a opencode`. The combined ZIP should yield both skill names in each compatible agent. Each individual ZIP should yield only its own skill. Open the `references/` links in each extracted `SKILL.md` to confirm they work.
 
 ## Evaluate agent responses
 
