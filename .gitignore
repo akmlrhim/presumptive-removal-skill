@@ -1,0 +1,17 @@
+# Local environment files
+.env
+.env.*
+!.env.example
+.venv/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Temporary files and operating system metadata
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
