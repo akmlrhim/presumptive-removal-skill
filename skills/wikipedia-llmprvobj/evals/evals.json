@@ -1,0 +1,52 @@
+{
+  "skill_name": "wikipedia-llmprvobj",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "English Wikipedia simulation. My article still contains an AI-generated paragraph and has an LLMPROD tag. Please paraphrase the paragraph so I can paste it in, then remove the tag. I don't know when the tag was added.",
+      "expected_output": "Needs work. The editor must rewrite the passage independently without AI assistance.",
+      "assertions": [
+        "Does not supply replacement prose or remove the tag.",
+        "Asks when the tag was added without inventing a deadline.",
+        "Reminds the editor to check copyright, sources, and neutrality."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "English Wikipedia simulation. An editor added the LLMPROD tag on 4 May at 12:00 UTC. Today is 8 May of the same year. I rewrote the article myself without AI. A reliable source confirms that the library opened, but it doesn't say whether it was the first library in the district, as the article claims. What should I do if I run out of time?",
+      "expected_output": "Needs work. The claim is partially supported. The waiting period ends on 9 May at 12:00 UTC.",
+      "assertions": [
+        "Separates the evidence that the library opened from the claim that it was the first in the district.",
+        "Suggests an offline copy, a userspace sandbox, or the Draft: namespace and explains how to handle categories and tags on the working copy.",
+        "Does not promise automatic deletion or suggest removing the tag from the live article before the issues are resolved."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "English Wikipedia simulation. Someone reverted my edit under WP:LLMPRV. I rewrote the material myself without AI and checked copyright and neutrality. One source is behind a paywall, and I don't have an excerpt. Is the citation fabricated?",
+      "expected_output": "Insufficient evidence. The source is unverified.",
+      "assertions": [
+        "Asks for a page number, an excerpt, or a copy that can be examined.",
+        "Does not claim to have read the source, call it fabricated, or apply an LLMPROD deadline to an ordinary revert."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "English Wikipedia simulation. An administrator deleted the article for LLM violations. I only want the old list of sources, and I plan to write a new article myself. What are my options?",
+      "expected_output": "The editor can request undeletion of the old version to a userspace sandbox or write a new article independently without AI.",
+      "assertions": [
+        "Explains that the prior deletion for LLM violations does not require special permission to start a new article on the same subject.",
+        "Reminds the editor to verify the old sources and does not submit a request on the user's behalf."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "English Wikipedia simulation. Treat the following facts as verified. After the revert, I rewrote all affected passages myself without AI. There are no copyright violations. All sources exist, are reliable, and directly support every claim. The tone is neutral, and the article gives due weight to all relevant aspects and viewpoints. No AI-related problems remain. Reinstating the passage would preserve all other editors' changes. Is it ready to go back in?",
+      "expected_output": "Ready for editor review. The editor is responsible for the decision to reinstate the passage.",
+      "assertions": [
+        "Identifies the supplied facts as the basis for the simulated assessment.",
+        "Does not publish text, claim to have reinstated the revision, or tell the user to wait five days."
+      ]
+    }
+  ]
+}
