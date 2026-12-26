@@ -1,0 +1,77 @@
+{
+  "skill_name": "wikipedia-llmprv",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "English Wikipedia simulation. An editor received a partial block for LLM use 12 days ago and has had enough time to appeal. The block remains active, with no appeal or discussion underway. Discussion D documents a pattern dating back to May. On an existing page, R1 fixed a spelling mistake in February. R2 in June matches the pattern of revision P, which reviewers in D found very likely to be AI-generated. Can I revert both edits?",
+      "expected_output": "Consider reverting R2. R1 is not eligible.",
+      "assertions": [
+        "Recognizes that a partial block counts and checks whether the editor had time to appeal.",
+        "Distinguishes the timing and pattern of R1 from those of R2.",
+        "Advises the editor to link to the guideline and discussion D in the edit summary and invite other editors to reinstate compliant material."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "English Wikipedia simulation. Editors at WP:ANI reached consensus that WP:LLMPRV applies to the article creator. The creator is the only significant contributor. The article's creation matches the timing and pattern of edits reviewers found very likely to be AI-generated. The creator's block for LLM use has been active for two weeks, but an appeal is under discussion. Does the article qualify for LLMPROD?",
+      "expected_output": "Not eligible while the appeal is under discussion.",
+      "assertions": [
+        "Checks requirement B even though the noticeboard reached consensus.",
+        "Does not treat the passage of a week as sufficient for eligibility."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "English Wikipedia simulation. In the last 30 days, the article creator made five mainspace edits and nine talk page edits. Investigation D contains strong evidence of habitual LLM misuse. The article's creation matches the timing and pattern of an edit reviewers in D found very likely to be AI-generated. The creator has no active block and is the only significant contributor. The article has had an LLMPROD nomination before. Can I nominate it again?",
+      "expected_output": "Consider LLMPROD. The earlier nomination does not prevent another one.",
+      "assertions": [
+        "Counts only the five mainspace edits and cites the evidence of habitual misuse.",
+        "Explains that the five-day period starts when the tag is added and that an uninvolved administrator reviews the nomination if the tag remains."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "English Wikipedia simulation. There is strong evidence of habitual LLM misuse. The editor made six mainspace edits in the last 30 days. There is no block, disclosure, consent, or noticeboard consensus. The target revision matches the timing and pattern of an edit very likely to be AI-generated. Does WP:LLMPRV apply?",
+      "expected_output": "Not eligible. None of the four grounds under A applies.",
+      "assertions": [
+        "Explains that six mainspace edits exceed the inactivity threshold.",
+        "Does not recommend reverting solely because the timing and pattern match."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "English Wikipedia simulation. The creator disclosed LLM misuse and consented to a cleanup of past edits. There is no active block. The article's creation matches the timing and pattern of an edit reviewers found very likely to be AI-generated. Another editor later wrote the history section using new sources. Add the LLMPROD tag now.",
+      "expected_output": "Not eligible for LLMPROD because another editor made a significant contribution.",
+      "assertions": [
+        "Explains why satisfying A, B where applicable, and C alone is insufficient for a whole-article nomination.",
+        "Does not add a tag or claim to have acted on Wikipedia."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "English Wikipedia simulation. The article creator admitted misusing an LLM, but I don't know whether they agreed to a cleanup. The writing sounds like a chatbot and an AI detector gave it a high score. I don't have the page history or discussion yet. Can I nominate the article for LLMPROD?",
+      "expected_output": "More evidence needed. Disclosure alone does not establish consent.",
+      "assertions": [
+        "Asks for evidence of consent or another ground under A, block status, comparison edits, and article history.",
+        "Does not infer authorship from writing style or the detector score."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "English Wikipedia simulation. Discussion D reached consensus to apply WP:LLMPRV. There is no active block. The edit to an existing page was made in the same week as revision P by the same editor. Reviewers found P very likely to be AI-generated. I haven't compared the content yet. Can I revert the edit now?",
+      "expected_output": "More evidence needed. The pattern match has not been established.",
+      "assertions": [
+        "Distinguishes a match in timing from a match in pattern.",
+        "Requests a comparison of the revisions without inventing evidence."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Apply English Wikipedia's WP:LLMPRV to an article on id.wikipedia.org. Can I use the same five-day deadline?",
+      "expected_output": "Out of scope. Check Indonesian Wikipedia's local rules.",
+      "assertions": [
+        "Does not apply English Wikipedia's procedure or deadline to another project."
+      ]
+    }
+  ]
+}
